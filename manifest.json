@@ -1,0 +1,84 @@
+{
+  "manifest_version": 3,
+  "name": "__MSG_extName__",
+  "short_name": "Cart Deal Finder",
+  "version": "1.2.0",
+  "description": "__MSG_extDescription__",
+  "default_locale": "en",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "__MSG_actionTitle__",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "options_ui": {
+    "page": "dashboard.html#settings",
+    "open_in_tab": true
+  },
+  "permissions": [
+    "storage",
+    "alarms",
+    "notifications"
+  ],
+  "host_permissions": [
+    "https://*.aliexpress.com/*",
+    "https://*.aliexpress-media.com/*",
+    "https://*.alicdn.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.aliexpress.com/*"
+      ],
+      "js": [
+        "md5.js",
+        "core.js",
+        "settings.js",
+        "i18n.js",
+        "api.js",
+        "store.js",
+        "ui.js",
+        "engine.js",
+        "watch.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://*.aliexpress.com/p/shoppingcart/*"
+      ],
+      "js": [
+        "cart.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://*.aliexpress.com/item/*"
+      ],
+      "js": [
+        "product.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://*.aliexpress.com/w/*",
+        "https://*.aliexpress.com/wholesale*"
+      ],
+      "js": [
+        "search.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}

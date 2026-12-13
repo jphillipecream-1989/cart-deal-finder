@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cart Deal Finder pour AliExpress : guide d'utilisation</title>
+<link rel="icon" href="icons/icon48.png">
+<style>:root { --fg:#1d1d1f; --muted:#5b5b66; --bg:#ffffff; --soft:#f5f5f7; --line:#e3e3e8; --accent:#e62e04; --ok:#0a7a3a; }
+@media (prefers-color-scheme: dark) {
+  :root { --fg:#ececf1; --muted:#a6a6b3; --bg:#16161a; --soft:#202027; --line:#33333d; --accent:#ff6a3d; --ok:#4ccf83; }
+  img { filter: brightness(.92); }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.6 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+main { max-width: 880px; margin: 0 auto; padding: 32px 24px 80px; }
+h1 { font-size: 30px; line-height: 1.25; margin: 8px 0 4px; }
+h2 { font-size: 22px; margin: 48px 0 12px; padding-top: 16px; border-top: 1px solid var(--line); }
+h3 { font-size: 18px; margin: 28px 0 8px; }
+a { color: var(--accent); }
+p, li { margin: 8px 0; }
+ul, ol { padding-left: 24px; }
+hr { display: none; }
+code { font: 14px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: var(--soft); padding: 1px 6px; border-radius: 5px; }
+blockquote { margin: 16px 0; padding: 12px 16px; background: var(--soft); border-left: 4px solid var(--accent); border-radius: 0 10px 10px 0; }
+blockquote p { margin: 4px 0; }
+img { display: block; max-width: 100%; height: auto; margin: 16px auto; border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 4px 18px rgba(0,0,0,.08); }
+table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 14.5px; }
+th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+th { background: var(--soft); }
+td strong:only-child { color: var(--fg); }
+tr:has(> td:first-child > strong:only-child):has(> td:nth-child(2):empty) td { background: var(--soft); padding-top: 14px; }
+.top { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 14px; color: var(--muted); }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 600; color: var(--fg); }
+.brand img { width: 32px; height: 32px; margin: 0; border: 0; box-shadow: none; border-radius: 0; }
+#toc-anchor + ol, h2#contents + ol, h2#sommaire + ol { columns: 2; column-gap: 32px; }
+@media (max-width: 640px) { h2#contents + ol, h2#sommaire + ol { columns: 1; } }
+@media print { img { box-shadow: none; } h2 { break-after: avoid; } img, table { break-inside: avoid; } }</style>
+</head>
+<body>
+<main>
+<div class="top"><span class="brand"><img src="icons/icon48.png" alt="">Cart Deal Finder</span><a href="START-HERE.html">English</a></div>
+<h1 id="cart-deal-finder-pour-aliexpress--guide-dutilisation">Cart Deal Finder pour AliExpress : guide d'utilisation</h1>
+<p><em>Version 1.2 · <a href="START-HERE.html">English version</a></em></p>
+<p>Cart Deal Finder vous aide à payer moins cher sur AliExpress. Il compare toujours ce que vous <strong>payez vraiment</strong> : le prix de l'article × la quantité, <strong>plus la livraison jusqu'à chez vous</strong>. Une annonce au prix plus bas mais à la livraison plus chère n'est jamais présentée comme une aubaine.</p>
+<p><strong>Ce que fait l'extension</strong></p>
+<ul>
+<li><strong>Dans votre panier :</strong> elle trouve les mêmes articles vendus moins cher, livraison comprise.</li>
+<li><strong>Sur les pages d'articles :</strong> elle affiche votre coût livré, les coupons et prix de gros offerts par AliExpress, l'historique des prix, l'analyse des avis et une vérification de la boutique, et vous permet de suivre un article pour être averti des baisses de prix.</li>
+<li><strong>Dans les résultats de recherche :</strong> elle affiche le vrai prix de chaque annonce (beaucoup d'annonces affichent le prix d'un accessoire bon marché).</li>
+<li><strong>Sur tous vos ordinateurs :</strong> votre liste de suivi suit votre profil Chrome.</li>
+</ul>
+<p>Un module facultatif, <strong>Suivi des commandes</strong>, suit vos commandes et vous rappelle les échéances de remboursement et de protection acheteur. Voir la <a href="#13-module-facultatif--suivi-des-commandes">section 13</a>.</p>
+<p><strong>Ce qu'il vous faut</strong></p>
+<ul>
+<li>Un ordinateur avec <strong>Google Chrome</strong>, <strong>Microsoft Edge</strong>, <strong>Brave</strong> ou un autre navigateur basé sur Chromium. Les téléphones, Firefox et Safari ne sont pas pris en charge.</li>
+<li>Un <strong>compte AliExpress</strong>, connecté. L'extension fonctionne sur <code>aliexpress.com</code> et ses versions régionales (par exemple <code>fr.aliexpress.com</code>). Elle ne fonctionne pas sur <code>aliexpress.us</code> ni <code>aliexpress.ru</code>.</li>
+</ul>
+<blockquote>
+<p><strong>Non affilié à AliExpress.</strong> L'extension n'achète rien, ne modifie jamais votre panier et n'applique pas de coupons. Elle ne fait que lire les prix et la livraison, depuis votre propre navigateur.</p>
+</blockquote>
+<p><em>Les captures d'écran sont en anglais. L'extension s'affiche en français si votre navigateur est en français, ou si vous choisissez Français dans les réglages.</em></p>
+<hr />
+<h2 id="sommaire">Sommaire</h2>
+<ol>
+<li><a href="#1-installer-lextension">Installer l'extension</a></li>
+<li><a href="#2-première-configuration">Première configuration</a></li>
+<li><a href="#3-votre-panier--trouver-de-meilleurs-prix">Votre panier : Trouver de meilleurs prix</a></li>
+<li><a href="#4-pages-darticles--vérif-prix">Pages d'articles : Vérif. prix</a></li>
+<li><a href="#5-résultats-de-recherche--vrais-prix">Résultats de recherche : Vrais prix</a></li>
+<li><a href="#6-liste-de-suivi-et-alertes-de-baisse-de-prix">Liste de suivi et alertes de baisse de prix</a></li>
+<li><a href="#7-le-tableau-de-bord">Le tableau de bord</a></li>
+<li><a href="#8-réglages">Réglages</a></li>
+<li><a href="#9-mettre-à-jour-vers-une-nouvelle-version">Mettre à jour vers une nouvelle version</a></li>
+<li><a href="#10-désinstaller">Désinstaller</a></li>
+<li><a href="#11-dépannage-et-faq">Dépannage et FAQ</a></li>
+<li><a href="#12-confidentialité">Confidentialité</a></li>
+<li><a href="#13-module-facultatif--suivi-des-commandes">Module facultatif : suivi des commandes</a></li>
+</ol>
+<hr />
+<h2 id="1-installer-lextension">1. Installer l'extension</h2>
+<p>L'installation prend environ 5 minutes.</p>
+<ol>
+<li><strong>Décompressez</strong> le fichier reçu. Vous obtenez un dossier nommé <code>Cart-Deal-Finder-for-AliExpress</code>.</li>
+<li><strong>Placez ce dossier à un endroit permanent</strong>, par exemple <code>Documents\Cart Deal Finder</code>. Chrome exécute l'extension depuis ce dossier : ne le laissez pas dans Téléchargements ni dans un dossier temporaire, et ne le supprimez pas par la suite.</li>
+<li>Dans Chrome, tapez <strong><code>chrome://extensions</code></strong> dans la barre d'adresse et appuyez sur Entrée. (Edge : <code>edge://extensions</code>. Brave : <code>brave://extensions</code>.)</li>
+<li>Activez le <strong>Mode développeur</strong> ①. Il se trouve en haut à droite dans Chrome et Brave, et dans le menu de gauche dans Edge.</li>
+<li>Cliquez sur <strong>Charger l'extension non empaquetée</strong> ② et sélectionnez le dossier <code>Cart-Deal-Finder-for-AliExpress</code>. Choisissez celui qui contient directement <code>manifest.json</code>, pas un dossier au-dessus.</li>
+<li><strong>Cart Deal Finder pour AliExpress</strong> apparaît dans la liste ③. Vérifiez que son interrupteur est activé. Une page <strong>Aide</strong> s'ouvre avec une courte liste de vérification.</li>
+<li><strong>Épinglez-la</strong> pour l'avoir sous la main : cliquez sur l'icône en forme de pièce de casse-tête dans la barre d'outils de Chrome, puis sur l'épingle à côté de <em>Cart Deal Finder</em>.</li>
+</ol>
+<p><img alt="Page des extensions de Chrome : ① Mode développeur, ② Charger l'extension non empaquetée, ③ l'extension, ④ bouton d'actualisation" src="docs/images/install-extensions-page.png" /></p>
+<blockquote>
+<p><strong>Pourquoi le « Mode développeur »?</strong> C'est ainsi qu'on installe les extensions qui ne viennent pas d'une boutique en ligne. <strong>Laissez le mode développeur activé</strong> : les versions récentes de Chrome désactivent ces extensions quand on le désactive. Il est aussi normal que Chrome vous rappelle de temps en temps que des extensions en mode développeur sont activées.</p>
+</blockquote>
+<p>Le bouton d'actualisation ④ sert lors des <a href="#9-mettre-à-jour-vers-une-nouvelle-version">mises à jour</a>.</p>
+<hr />
+<h2 id="2-première-configuration">2. Première configuration</h2>
+<ol>
+<li><strong>Connectez-vous à AliExpress</strong> dans le même navigateur.</li>
+<li><strong>Vérifiez le pays de livraison et la devise</strong> en haut de n'importe quelle page AliExpress. Tous les prix et frais de livraison sont calculés pour ce pays et cette devise. Pour en utiliser d'autres, réglez-les dans <em>Réglages → Lieu et devise</em>.</li>
+<li><strong>Autorisez les notifications</strong> si vous voulez les alertes de baisse de prix :
+   - <strong>Windows :</strong> <em>Paramètres → Système → Notifications</em> → vérifiez que <strong>Google Chrome</strong> (ou votre navigateur) est activé.
+   - <strong>macOS :</strong> <em>Réglages Système → Notifications → Google Chrome</em> → <strong>Autoriser les notifications</strong>.</li>
+<li><strong>Facultatif :</strong> choisissez la langue (English/Français) et le thème (clair/sombre) dans <em>Réglages → Général</em>.</li>
+</ol>
+<hr />
+<h2 id="3-votre-panier--trouver-de-meilleurs-prix">3. Votre panier : Trouver de meilleurs prix</h2>
+<p>Ouvrez votre <strong>panier AliExpress</strong>. Un bouton <strong>Trouver de meilleurs prix</strong> apparaît en bas à droite de la page.</p>
+<p><img alt="Le bouton sur la page du panier" src="docs/images/cart-button.png" /></p>
+<p>Cliquez dessus pour lancer l'analyse. Pour chaque article du panier (toutes les pages), l'extension :</p>
+<ol>
+<li>lit ce que vous payez maintenant : prix × quantité + livraison, et le délai ;</li>
+<li>cherche le même produit avec la recherche par photo d'AliExpress (« Articles similaires ») et une recherche par mots-clés ;</li>
+<li>compare les photos des produits pour distinguer les articles <strong>identiques</strong> de ceux qui sont seulement <strong>similaires</strong> ;</li>
+<li>calcule le prix de <strong>votre variante exacte</strong> (couleur, taille, modèle…) sur les meilleures correspondances, avec la livraison chez vous, pour chaque entrepôt d'où l'annonce est expédiée ;</li>
+<li>n'affiche que les annonces <strong>livrables chez vous</strong> et <strong>moins chères au total</strong>.</li>
+</ol>
+<p>Comptez environ <strong>10 à 20 secondes par article</strong>. Vous pouvez continuer à naviguer dans d'autres onglets, cliquer sur <strong>Arrêter</strong>, puis plus tard sur <strong>Continuer</strong>.</p>
+<p><img alt="Résultats dans le panneau du panier (en français, thème sombre)" src="docs/images/cart-fr-dark.png" /></p>
+<p><strong>Lire les résultats</strong></p>
+<ul>
+<li>L'encadré vert en haut indique les <strong>économies possibles</strong> sur l'ensemble du panier.</li>
+<li>Chaque article du panier affiche <strong>ce que vous payez maintenant</strong> (prix × quantité + livraison · lieu d'expédition · délai).</li>
+<li>Chaque aubaine affiche son <strong>total</strong>, l'<strong>économie</strong>, le détail prix + livraison, la <strong>variante</strong> trouvée, la note de la boutique, le nombre de commandes et des <strong>étiquettes</strong> :</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Étiquette</th>
+<th>Signification</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Même photo</strong></td>
+<td>L'annonce utilise les mêmes photos de produit : très probablement le même article d'usine.</td>
+</tr>
+<tr>
+<td><strong>Très similaire</strong></td>
+<td>Photos ou titre très proches. Vérifiez l'annonce.</td>
+</tr>
+<tr>
+<td><strong>Produit similaire — à vérifier</strong></td>
+<td>Un produit similaire, pas forcément le même. Affiché seulement s'il offre votre variante exacte (ou si vous avez choisi la correspondance <em>Souple</em>).</td>
+</tr>
+<tr>
+<td><strong>Livrable : CA ✓</strong></td>
+<td>Livraison confirmée vers votre pays, avec des frais connus.</td>
+</tr>
+<tr>
+<td><strong>Entrepôt local</strong></td>
+<td>Expédié depuis votre pays (habituellement plus rapide).</td>
+</tr>
+<tr>
+<td><strong>Choice</strong></td>
+<td>Un article AliExpress Choice.</td>
+</tr>
+<tr>
+<td><strong>Variante proche — à vérifier</strong> / <strong>Variante incertaine — à vérifier</strong></td>
+<td>Votre couleur, taille ou modèle exact n'a pas pu être confirmé avec certitude. Vérifiez avant d'acheter.</td>
+</tr>
+<tr>
+<td><strong>Livraison estimée pour 1 unité</strong></td>
+<td>Vous en avez commandé plus d'un. Les frais affichés sont ceux qu'AliExpress indique pour une unité.</td>
+</tr>
+<tr>
+<td><strong>Prix nouveaux clients</strong></td>
+<td>Un prix de bienvenue qui ne s'applique généralement qu'à une première commande.</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Ouvrir l'annonce ↗</strong> ouvre l'annonce moins chère avec votre variante déjà sélectionnée. Si vous l'achetez, pensez à retirer l'article d'origine de votre panier.</li>
+<li>Sous chaque article, une ligne grise résume ce qui a été vérifié : annonces trouvées, correspondances, nombre d'annonces vérifiées en détail, et pourquoi certaines ont été écartées.</li>
+</ul>
+<p><strong>Offres dans votre panier.</strong> Le panneau affiche aussi ce qu'AliExpress offre sur vos articles :</p>
+<ul>
+<li><strong>Offres AliExpress dans votre panier</strong> reprend les messages d'AliExpress pour des groupes d'articles, par exemple un rabais de lot ou le montant qui manque pour la livraison gratuite.</li>
+<li>Sur chaque article : <strong>Coupon : 2,00 C$ de réduction dès 15,00 C$</strong> (un coupon sur votre annonce) et <strong>3 et plus : 6,10 C$ chacun</strong> (un prix de gros au-delà de votre quantité).</li>
+<li><strong>Dans « nom du groupe » : le remplacer peut changer cette offre</strong> apparaît sur un article qui a une copie moins chère mais fait partie d'un groupe avec un rabais ou un total pour la livraison gratuite. Passer à la copie moins chère peut changer cette offre : comparez au paiement.</li>
+<li>Une étiquette <strong>Coupon</strong> sur une copie moins chère signifie que cette annonce a aussi un coupon.</li>
+</ul>
+<p><strong>Autres boutons :</strong> <strong>Copier le rapport</strong> copie un résumé texte avec les liens. <strong>Télécharger le CSV</strong> produit un fichier tableur. <strong>Réglages rapides</strong> permet de modifier les options les plus utilisées sans quitter le panier.</p>
+<hr />
+<h2 id="4-pages-darticles--vérif-prix">4. Pages d'articles : Vérif. prix</h2>
+<p>Sur n'importe quelle page d'article AliExpress, cliquez sur <strong>Vérif. prix</strong> (en bas à droite).</p>
+<p><img alt="Vérif. prix : coût livré, coupons et prix de gros, historique" src="docs/images/deal-check.png" /></p>
+<ul>
+<li><strong>Votre coût, livré :</strong> prix + livraison chez vous = total, avec le lieu d'expédition et le délai. Si l'annonce a des variantes, choisissez la vôtre dans la liste. Si l'article n'est pas livrable chez vous, le panneau l'indique.</li>
+<li><strong>Coupons et prix de gros :</strong> les offres qu'AliExpress affiche pour cette annonce, calculées selon votre total :</li>
+<li>chaque coupon, avec ce qui manque pour atteindre son minimum (<em>Ajoutez 5,51 C$ de plus à la même commande pour l'utiliser</em>) ou votre total approximatif après le coupon ;</li>
+<li>les prix de gros (<em>≥ 2 pièces : 23,49 C$ chacun</em>) et l'économie par unité ;</li>
+<li>la fin du prix soldé et la garantie de livraison (par exemple un coupon si le colis est en retard).</li>
+</ul>
+<p>AliExpress applique les coupons et prix de gros au paiement. L'extension ne saisit jamais de code et ne modifie jamais votre panier.
+- <strong>Historique des prix :</strong> un graphique des prix que l'extension a vus pour cet article, avec le prix le plus bas et le plus haut et leurs dates. Il signale aussi :
+  - <strong>Moins cher le…</strong> : l'article a déjà été moins cher à une date donnée ;
+  - <strong>« Solde » douteux</strong> : le prix « d'origine » barré n'a jamais été le prix réel observé.</p>
+<p>L'historique commence vide et se remplit à mesure que vous visitez des articles, analysez votre panier et vérifiez des recherches. Voir la <a href="#6-liste-de-suivi-et-alertes-de-baisse-de-prix">liste de suivi</a>.
+- <strong>Suivre cet article</strong> / <strong>Alerte sous</strong> : ajoutez l'article à votre liste de suivi, avec un prix d'alerte si vous voulez.
+- <strong>Avis :</strong> un résumé de ce que disent les acheteurs, à partir des mêmes avis que la page de l'article :
+  - note moyenne, nombre d'avis et répartition des étoiles ;
+  - ce que les acheteurs mentionnent le plus ;
+  - les avis d'acheteurs de <strong>votre pays</strong>, et les photos d'acheteurs (cliquez pour les agrandir) ;
+  - les notes basses récentes, pour repérer les problèmes ;
+  - des <strong>signaux d'alerte</strong> parmi les derniers avis : beaucoup de textes presque identiques, beaucoup d'avis publiés le même jour, avis surtout vides, ou trop peu d'avis pour juger. Ce sont de simples vérifications, pas une preuve de faux avis.</p>
+<p>AliExpress traduit les avis dans votre langue.</p>
+<p><img alt="Avis dans Vérif. prix" src="docs/images/deal-check-reviews.png" /></p>
+<ul>
+<li><strong>Vérification de la boutique :</strong> une liste simple et transparente (vert = bon, ambre = correct, rouge = faible) :</li>
+<li>années d'ouverture (3 ans et plus : bon ; 1 ou 2 ans : correct) ;</li>
+<li>avis positifs (95 % et plus : bon ; 90 à 95 % : correct) ;</li>
+<li>note de la boutique (4,7 et plus : bon ; 4,4 à 4,7 : correct) ;</li>
+<li>note de l'article et nombre d'avis.</li>
+</ul>
+<p>Le résultat global est <em>Fiable</em>, <em>Mitigé</em> ou <em>Prudence</em>. Il repose seulement sur ce qu'affiche AliExpress et n'est pas une garantie.
+- <strong>Copies moins chères :</strong> la même recherche que dans le panier, pour cet article.
+- <strong>Chercher cette photo ailleurs :</strong> ouvre Google Lens, Bing, Yandex ou TinEye avec la photo du produit, pour comparer hors d'AliExpress.</p>
+<p><img alt="Copies moins chères et recherche par photo" src="docs/images/deal-check-copies.png" /></p>
+<hr />
+<h2 id="5-résultats-de-recherche--vrais-prix">5. Résultats de recherche : Vrais prix</h2>
+<p>Les résultats de recherche affichent la <strong>variante la moins chère</strong> de chaque annonce, souvent une pièce de rechange ou un accessoire (le « prix d'appât »). Sur une page de recherche, cliquez sur <strong>Vrais prix</strong> (en bas à droite).</p>
+<p><img alt="Vrais prix sur une page de recherche" src="docs/images/true-prices.png" /></p>
+<ul>
+<li>L'extension vérifie les premiers résultats (20 par défaut) et ajoute un <strong>badge</strong> sur chaque carte. <strong>Vrai ≈ …</strong> indique le prix typique d'une variante plus la livraison. Un badge rouge <strong>Prix d'appât</strong> signifie que le prix annoncé ne vaut que pour une variante beaucoup moins chère.</li>
+<li>Le panneau <strong>reclasse</strong> les résultats selon le vrai total. Il affiche aussi la fourchette de prix des variantes, la livraison, et le nom de la variante la moins chère quand c'est un appât (par exemple <em>« Panne de rechange seulement »</em>).</li>
+<li><strong>Triez</strong> par total typique ou par variante la moins chère + livraison, et cochez <strong>Masquer les prix d'appât</strong> pour les retirer de la liste.</li>
+<li><em>« Typique »</em> utilise le prix médian des variantes. La livraison est celle de la variante par défaut. Ouvrez une annonce pour obtenir le prix exact de votre choix.</li>
+</ul>
+<p>Chaque annonce vérifiée correspond à une requête à AliExpress. Pour en vérifier plus ou moins, modifiez <em>Réglages → Pages d'articles et de recherche → Résultats de recherche à vérifier</em>.</p>
+<hr />
+<h2 id="6-liste-de-suivi-et-alertes-de-baisse-de-prix">6. Liste de suivi et alertes de baisse de prix</h2>
+<ol>
+<li>Sur une page d'article, ouvrez <strong>Vérif. prix</strong> et cliquez sur <strong>Suivre cet article</strong>.</li>
+<li>Si vous voulez, entrez un <strong>prix d'alerte</strong> (total, livraison comprise) et cliquez sur <strong>Enregistrer</strong>.</li>
+</ol>
+<p><strong>Fonctionnement des vérifications :</strong> les articles suivis sont revérifiés environ <strong>toutes les 6 heures</strong> quand un <strong>onglet AliExpress est ouvert</strong>. La vérification se fait dans cet onglet, pour utiliser <em>vos</em> prix de compte connecté. Si aucun onglet AliExpress n'est ouvert, elle a lieu à votre prochaine visite sur AliExpress.</p>
+<p>Vous recevez une <strong>notification sur le bureau</strong> et un <strong>chiffre vert sur l'icône</strong> de l'extension quand :</p>
+<ul>
+<li>le total baisse d'<strong>au moins 5 %</strong> depuis la dernière vérification (réglable), ou</li>
+<li>le total passe <strong>sous votre prix d'alerte</strong>.</li>
+</ul>
+<p>Cliquez sur la notification pour ouvrir l'article. Le délai et le seuil se règlent dans <em>Réglages → Historique et alertes</em>.</p>
+<p><strong>Sur plusieurs ordinateurs.</strong> Votre liste de suivi se synchronise avec votre profil Chrome : les articles suivis sur un ordinateur apparaissent sur vos autres ordinateurs connectés au même profil Chrome (synchronisation activée), avec les mêmes prix d'alerte. Chaque ordinateur vérifie les prix de son côté, et l'historique reste sur chaque ordinateur. Vous pouvez désactiver cette option dans <em>Réglages → Historique et alertes</em>.</p>
+<p><img alt="L'onglet Liste de suivi" src="docs/images/dashboard-watchlist.png" /></p>
+<hr />
+<h2 id="7-le-tableau-de-bord">7. Le tableau de bord</h2>
+<p>Cliquez sur l'icône de l'extension dans la barre d'outils pour ouvrir le tableau de bord.</p>
+<ul>
+<li><strong>Liste de suivi :</strong> pour chaque article suivi, le total actuel, la variation depuis l'ajout (▼ vert / ▲ rouge), le total le plus bas, la dernière vérification et votre prix d'alerte (modifiable). <strong>Vérifier maintenant</strong> lance une vérification immédiate, à condition qu'un onglet AliExpress soit ouvert. <strong>Retirer</strong> arrête le suivi.</li>
+<li><strong>Historique des prix :</strong> tous les articles vus par l'extension, avec un mini graphique, le prix actuel et la fourchette. <strong>Filtrer par titre</strong> permet de chercher un article. <strong>Supprimer</strong> retire un article, <strong>Effacer tout l'historique</strong> retire tout.</li>
+<li><strong>Réglages :</strong> toutes les options (voir ci-dessous).</li>
+<li><strong>Aide :</strong> la liste de vérification et le dépannage.</li>
+<li><strong>À propos :</strong> la confidentialité, et <strong>Exporter les données / Importer des données</strong> pour sauvegarder ou transférer votre liste de suivi et votre historique.</li>
+</ul>
+<p><img alt="L'onglet Historique des prix" src="docs/images/dashboard-history.png" /></p>
+<hr />
+<h2 id="8-réglages">8. Réglages</h2>
+<p>Ouvrez le tableau de bord → <strong>Réglages</strong>. Les changements sont enregistrés immédiatement et s'appliquent tout de suite aux onglets AliExpress ouverts. Cochez <strong>Afficher les réglages avancés</strong> pour voir les options avancées. Le panneau du panier propose aussi des <strong>Réglages rapides</strong> pour les options les plus utilisées.</p>
+<p><img alt="Réglages" src="docs/images/dashboard-settings.png" /></p>
+<table>
+<thead>
+<tr>
+<th>Réglage</th>
+<th>Effet</th>
+<th>Par défaut</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Général</strong></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Langue</td>
+<td>Auto (selon le navigateur), English ou Français</td>
+<td>Auto</td>
+</tr>
+<tr>
+<td>Thème</td>
+<td>Auto (selon l'ordinateur), Clair ou Sombre</td>
+<td>Auto</td>
+</tr>
+<tr>
+<td>Position du bouton</td>
+<td>En bas à droite ou en bas à gauche de la page</td>
+<td>En bas à droite</td>
+</tr>
+<tr>
+<td>Analyser automatiquement à l'ouverture du panier</td>
+<td>Lance l'analyse sans cliquer</td>
+<td>Désactivé</td>
+</tr>
+<tr>
+<td>Analyser seulement les articles cochés</td>
+<td>Ignore les articles non cochés du panier</td>
+<td>Désactivé</td>
+</tr>
+<tr>
+<td><strong>Lieu et devise</strong></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Pays de livraison</td>
+<td>Remplacement, code à 2 lettres (CA, US, FR…). Vide = votre réglage AliExpress</td>
+<td>Vide</td>
+</tr>
+<tr>
+<td>Devise</td>
+<td>Remplacement (CAD, USD, EUR…). Vide = votre réglage AliExpress</td>
+<td>Vide</td>
+</tr>
+<tr>
+<td>Recherches supplémentaires limitées à ces pays d'expédition</td>
+<td>Recherches de plus pour des annonces dans des entrepôts précis, ex. « CA, US ». Les aubaines doivent quand même être livrables chez vous et moins chères au total</td>
+<td>Vide</td>
+</tr>
+<tr>
+<td><strong>Recherche d'annonces</strong></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Utiliser la recherche par photo d'AliExpress</td>
+<td>Le meilleur moyen de trouver des articles identiques</td>
+<td>Activé</td>
+</tr>
+<tr>
+<td>Résultats de recherche par photo par article</td>
+<td>Nombre d'annonces similaires examinées</td>
+<td>40</td>
+</tr>
+<tr>
+<td>Faire aussi une recherche par mots-clés</td>
+<td>Trouve plus d'annonces (une requête de plus par article)</td>
+<td>Activé</td>
+</tr>
+<tr>
+<td>Mots du titre utilisés pour la recherche</td>
+<td></td>
+<td>8</td>
+</tr>
+<tr>
+<td>Annonces vérifiées en détail par article</td>
+<td>Plus = plus lent mais plus complet</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Entrepôts vérifiés par annonce</td>
+<td>Certaines annonces expédient le même article depuis plusieurs pays</td>
+<td>3</td>
+</tr>
+<tr>
+<td><strong>Correspondance</strong></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Niveau de correspondance</td>
+<td><strong>Strict</strong> : même photo seulement. <strong>Équilibré</strong> : annonces identiques, plus les similaires qui offrent votre variante exacte. <strong>Souple</strong> : tout ce qui est similaire</td>
+<td>Équilibré</td>
+</tr>
+<tr>
+<td>Exiger une variante identique</td>
+<td>Masque les aubaines dont la variante n'a pas pu être confirmée</td>
+<td>Désactivé</td>
+</tr>
+<tr>
+<td><em>Seuils « même photo » / « très similaire », similarité des titres</em></td>
+<td><em>Avancé :</em> degré de ressemblance exigé pour les photos et les titres</td>
+<td>10 / 18 / 0,5</td>
+</tr>
+<tr>
+<td><strong>Filtres</strong></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Économie minimale après livraison</td>
+<td>Dans votre devise</td>
+<td>0,50</td>
+</tr>
+<tr>
+<td>Économie minimale (%)</td>
+<td></td>
+<td>0</td>
+</tr>
+<tr>
+<td>Note minimale de la boutique / avis positifs / commandes</td>
+<td>0 = tous</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Délai de livraison maximal (jours)</td>
+<td>0 = tous</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Ignorer les prix « nouveaux clients »</td>
+<td>Masque les prix de bienvenue, qui ne valent généralement que pour une première commande</td>
+<td>Désactivé</td>
+</tr>
+<tr>
+<td>Aubaines affichées par article</td>
+<td></td>
+<td>3</td>
+</tr>
+<tr>
+<td>Trier les aubaines par</td>
+<td>Plus grande économie, total le plus bas ou livraison la plus rapide</td>
+<td>Plus grande économie</td>
+</tr>
+<tr>
+<td><strong>Pages d'articles et de recherche</strong></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Afficher « Vérif. prix » sur les pages d'articles</td>
+<td></td>
+<td>Activé</td>
+</tr>
+<tr>
+<td>Afficher « Vrais prix » sur les pages de recherche</td>
+<td></td>
+<td>Activé</td>
+</tr>
+<tr>
+<td>Afficher l'analyse des avis dans Vérif. prix</td>
+<td>1 à 3 requêtes de plus à l'ouverture de Vérif. prix</td>
+<td>Activé</td>
+</tr>
+<tr>
+<td>Afficher les coupons et les prix de gros</td>
+<td>Dans Vérif. prix et le panneau du panier</td>
+<td>Activé</td>
+</tr>
+<tr>
+<td>Résultats de recherche à vérifier</td>
+<td>Une requête chacun</td>
+<td>20</td>
+</tr>
+<tr>
+<td>Vérifier automatiquement les résultats de recherche</td>
+<td></td>
+<td>Désactivé</td>
+</tr>
+<tr>
+<td><em>Seuil de prix d'appât</em></td>
+<td><em>Avancé :</em> signale quand la variante la moins chère coûte moins que cette fraction de la variante typique</td>
+<td>0,5</td>
+</tr>
+<tr>
+<td><strong>Historique et alertes</strong></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Enregistrer l'historique des prix</td>
+<td>Conserve les prix rencontrés, sur cet ordinateur seulement</td>
+<td>Activé</td>
+</tr>
+<tr>
+<td>Vérifier les articles suivis toutes les (heures)</td>
+<td>Fonctionne quand un onglet AliExpress est ouvert</td>
+<td>6</td>
+</tr>
+<tr>
+<td>Avertir quand le total baisse d'au moins (%)</td>
+<td>0 = toute baisse</td>
+<td>5</td>
+</tr>
+<tr>
+<td>Notifications de bureau pour les baisses de prix</td>
+<td></td>
+<td>Activé</td>
+</tr>
+<tr>
+<td>Synchroniser la liste de suivi avec votre profil Chrome</td>
+<td>Les articles suivis et prix d'alerte vous suivent sur vos autres ordinateurs</td>
+<td>Activé</td>
+</tr>
+<tr>
+<td><em>Nombre maximal de prix par article</em></td>
+<td><em>Avancé</em></td>
+<td>150</td>
+</tr>
+<tr>
+<td><strong>Vitesse</strong></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Pause entre les requêtes (ms)</td>
+<td>Augmentez si AliExpress vous demande souvent de prouver que vous êtes humain</td>
+<td>900</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="9-mettre-à-jour-vers-une-nouvelle-version">9. Mettre à jour vers une nouvelle version</h2>
+<p>Chrome reconnaît une extension installée avec <em>Charger l'extension non empaquetée</em> <strong>par le dossier d'où elle a été chargée</strong>. Pour conserver vos réglages, votre liste de suivi et votre historique, <strong>faites la mise à jour dans le même dossier</strong> :</p>
+<ol>
+<li><em>(Recommandé)</em> Tableau de bord → <strong>À propos</strong> → <strong>Exporter les données</strong>, pour avoir une sauvegarde.</li>
+<li>Décompressez la nouvelle version dans un endroit temporaire.</li>
+<li>Ouvrez votre dossier <code>Cart-Deal-Finder-for-AliExpress</code> actuel, <strong>supprimez son contenu</strong>, puis copiez-y le <strong>contenu</strong> de la nouvelle version.</li>
+<li>Allez dans <code>chrome://extensions</code> et cliquez sur le <strong>bouton d'actualisation</strong> ④ de la carte Cart Deal Finder.</li>
+</ol>
+<blockquote>
+<p>Si vous chargez la nouvelle version depuis un <strong>autre dossier</strong>, Chrome la considère comme une extension différente : les réglages et l'historique repartent à zéro, et la liste de suivi ne revient que si sa synchronisation est activée. Retirez l'ancienne, puis utilisez <strong>À propos → Importer des données</strong> avec votre sauvegarde.</p>
+</blockquote>
+<hr />
+<h2 id="10-désinstaller">10. Désinstaller</h2>
+<ol>
+<li><em>(Facultatif)</em> Tableau de bord → <strong>À propos</strong> → <strong>Exporter les données</strong> pour garder votre liste de suivi et votre historique.</li>
+<li><code>chrome://extensions</code> → <strong>Supprimer</strong> sur la carte Cart Deal Finder.</li>
+<li>Supprimez le dossier de l'extension.</li>
+</ol>
+<p>Retirer l'extension supprime tout ce qu'elle a enregistré dans le navigateur.</p>
+<hr />
+<h2 id="11-dépannage-et-faq">11. Dépannage et FAQ</h2>
+<p><strong>Le bouton n'apparaît pas sur la page.</strong>
+Rechargez la page. Vérifiez que l'extension est activée dans <code>chrome://extensions</code> et que vous êtes sur une page <code>*.aliexpress.com</code> : panier, page d'article ou résultats de recherche. Vérifiez aussi que <em>Afficher « Vérif. prix »</em> / <em>Afficher « Vrais prix »</em> sont activés dans les réglages.</p>
+<p><strong>L'extension s'est désactivée, ou a disparu après le redémarrage du navigateur.</strong>
+Le mode développeur a probablement été désactivé. Réactivez le <strong>Mode développeur</strong> dans <code>chrome://extensions</code>, puis l'interrupteur de l'extension. Si une erreur parle d'un dossier introuvable, c'est que le dossier a été déplacé ou supprimé. Réinstallez l'extension depuis un dossier permanent (voir <a href="#1-installer-lextension">Installer</a>).</p>
+<p><strong>« Erreur : … Vérifiez que vous êtes connecté à AliExpress. »</strong>
+Connectez-vous à AliExpress, rechargez la page et réessayez.</p>
+<p><strong>AliExpress demande « êtes-vous humain » ou affiche un curseur à glisser.</strong>
+Le panneau se met en pause et affiche <strong>Ouvrir la page de vérification</strong>. Faites la vérification vous-même, puis cliquez sur <strong>Continuer</strong>. Si cela se répète, augmentez <em>Réglages → Vitesse → Pause entre les requêtes</em> (essayez de 1500 à 2000 ms).</p>
+<p><strong>L'analyse est lente.</strong>
+Chaque article demande plusieurs requêtes à AliExpress, espacées pour ne pas être bloqué. Pour accélérer, réduisez <em>Annonces vérifiées en détail par article</em> ou désactivez <em>Faire aussi une recherche par mots-clés</em>.</p>
+<p><strong>Le prix au paiement diffère du total de l'extension.</strong>
+Les coupons, les pièces, les promotions des boutiques et le seuil de livraison gratuite Choice s'appliquent au paiement : le montant final peut donc être plus bas (ou plus haut). Vérifiez aussi :</p>
+<ul>
+<li>si l'aubaine portait l'étiquette <strong>Prix nouveaux clients</strong> (vous pouvez les masquer dans les réglages) ;</li>
+<li>que votre <strong>pays de livraison et votre devise</strong> sont les bons.</li>
+</ul>
+<p><strong>Une aubaine « Même photo » n'est pas vraiment le même produit.</strong>
+Certains vendeurs réutilisent les photos. Vérifiez toujours l'annonce avant d'acheter. Ajustez le <em>Niveau de correspondance</em> et <em>Exiger une variante identique</em> selon le degré de prudence que vous voulez.</p>
+<p><strong>Je ne reçois pas d'alertes de baisse de prix.</strong></p>
+<ul>
+<li>Un <strong>onglet AliExpress doit être ouvert</strong> pour que les vérifications se fassent.</li>
+<li>Vérifiez que <em>Notifications de bureau</em> est activé dans les réglages, et que votre ordinateur autorise les notifications de votre navigateur (voir <a href="#2-première-configuration">Première configuration</a>).</li>
+<li>Pour tester : ouvrez une page AliExpress, puis cliquez sur <strong>Vérifier maintenant</strong> dans l'onglet Liste de suivi.</li>
+</ul>
+<p><strong>L'historique des prix est vide.</strong>
+L'historique ne contient que les prix vus par l'extension sur cet ordinateur. Il se remplit à mesure que vous visitez des articles, analysez votre panier, vérifiez des recherches et suivez des articles.</p>
+<p><strong>Une fonction a soudainement cessé de marcher.</strong>
+L'extension lit les pages d'AliExpress. Si AliExpress les modifie, une fonction peut cesser de marcher jusqu'à la mise à jour de l'extension. Elle affiche alors une erreur plutôt que de faux prix.</p>
+<p><strong>Est-ce que ça marche sur mon téléphone, dans Firefox ou Safari, ou sur aliexpress.us?</strong>
+Non. L'extension fonctionne dans les navigateurs basés sur Chromium sur ordinateur (Chrome, Edge, Brave…), sur <code>aliexpress.com</code> et ses versions régionales.</p>
+<p><strong>Peut-elle acheter, appliquer des coupons ou modifier mon panier?</strong>
+Non. Elle lit les prix, la livraison, les coupons et les avis, et vous montre ce qu'AliExpress offre. AliExpress applique les coupons au paiement. Ajouter une annonce moins chère à votre panier ou retirer l'ancienne reste toujours votre décision.</p>
+<p><strong>Pourquoi ne trouve-t-elle pas de codes promo comme d'autres extensions?</strong>
+Les listes de codes promo viennent de bases de données tierces. Les extensions qui en offrent se financent généralement par des liens d'affiliation ou en recueillant des données de navigation. Cart Deal Finder affiche seulement les coupons qu'AliExpress vous offre lui-même : aucun serveur, aucune collecte.</p>
+<p><strong>Comment passer à l'anglais?</strong>
+Tableau de bord → <strong>Réglages</strong> → <strong>Langue</strong> → <em>English</em>. En mode <em>Auto</em>, la langue suit celle de votre navigateur.</p>
+<hr />
+<h2 id="12-confidentialité">12. Confidentialité</h2>
+<ul>
+<li>Aucun serveur, aucune statistique d'utilisation, aucune collecte de données.</li>
+<li>L'extension ne communique qu'avec AliExpress, depuis vos propres onglets AliExpress, avec votre session.</li>
+<li>Votre historique des prix est conservé <strong>seulement sur votre ordinateur</strong>. Vos réglages et votre liste de suivi (article, titre, image, prix d'alerte) se synchronisent avec votre profil Chrome si la synchronisation est activée; vous pouvez désactiver la synchronisation de la liste dans les réglages.</li>
+</ul>
+<p>Tous les détails : <a href="PRIVACY.md">PRIVACY.md</a> (en anglais).</p>
+<hr />
+<h2 id="13-module-facultatif--suivi-des-commandes">13. Module facultatif : suivi des commandes</h2>
+<p><strong>Suivi des commandes</strong> est une extension distincte et facultative, qui fonctionne avec Cart Deal Finder ou seule. Elle suit vos commandes une fois payées :</p>
+<ul>
+<li>chaque commande en traitement ou expédiée, avec la date de livraison prévue, le numéro de suivi et le dernier événement ;</li>
+<li>les échéances qu'AliExpress donne pour la commande : remboursement si non livrée, coupon de retard, date de confirmation automatique de la réception (ouvrez un litige avant cette date en cas de problème) et retour gratuit ;</li>
+<li>une notification et un chiffre sur son icône quand une échéance approche, qu'un colis est en retard ou que le suivi n'a pas bougé depuis 10 jours.</li>
+</ul>
+<p><img alt="La page Suivi des commandes (en anglais)" src="docs/images/order-tracker.png" /></p>
+<p>Elle s'installe comme Cart Deal Finder : chargez son dossier <code>Order-Tracker-for-AliExpress</code> avec <strong>Charger l'extension non empaquetée</strong>. Son fichier README explique le reste. Elle ne modifie jamais rien sur AliExpress; pour confirmer la réception ou ouvrir un litige, utilisez <strong>Détails de la commande</strong>.</p>
+</main>
+</body>
+</html>

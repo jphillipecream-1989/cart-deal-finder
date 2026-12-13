@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cart Deal Finder for AliExpress: User Guide</title>
+<link rel="icon" href="icons/icon48.png">
+<style>:root { --fg:#1d1d1f; --muted:#5b5b66; --bg:#ffffff; --soft:#f5f5f7; --line:#e3e3e8; --accent:#e62e04; --ok:#0a7a3a; }
+@media (prefers-color-scheme: dark) {
+  :root { --fg:#ececf1; --muted:#a6a6b3; --bg:#16161a; --soft:#202027; --line:#33333d; --accent:#ff6a3d; --ok:#4ccf83; }
+  img { filter: brightness(.92); }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.6 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+main { max-width: 880px; margin: 0 auto; padding: 32px 24px 80px; }
+h1 { font-size: 30px; line-height: 1.25; margin: 8px 0 4px; }
+h2 { font-size: 22px; margin: 48px 0 12px; padding-top: 16px; border-top: 1px solid var(--line); }
+h3 { font-size: 18px; margin: 28px 0 8px; }
+a { color: var(--accent); }
+p, li { margin: 8px 0; }
+ul, ol { padding-left: 24px; }
+hr { display: none; }
+code { font: 14px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: var(--soft); padding: 1px 6px; border-radius: 5px; }
+blockquote { margin: 16px 0; padding: 12px 16px; background: var(--soft); border-left: 4px solid var(--accent); border-radius: 0 10px 10px 0; }
+blockquote p { margin: 4px 0; }
+img { display: block; max-width: 100%; height: auto; margin: 16px auto; border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 4px 18px rgba(0,0,0,.08); }
+table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 14.5px; }
+th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+th { background: var(--soft); }
+td strong:only-child { color: var(--fg); }
+tr:has(> td:first-child > strong:only-child):has(> td:nth-child(2):empty) td { background: var(--soft); padding-top: 14px; }
+.top { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 14px; color: var(--muted); }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 600; color: var(--fg); }
+.brand img { width: 32px; height: 32px; margin: 0; border: 0; box-shadow: none; border-radius: 0; }
+#toc-anchor + ol, h2#contents + ol, h2#sommaire + ol { columns: 2; column-gap: 32px; }
+@media (max-width: 640px) { h2#contents + ol, h2#sommaire + ol { columns: 1; } }
+@media print { img { box-shadow: none; } h2 { break-after: avoid; } img, table { break-inside: avoid; } }</style>
+</head>
+<body>
+<main>
+<div class="top"><span class="brand"><img src="icons/icon48.png" alt="">Cart Deal Finder</span><a href="COMMENCER-ICI.html">Français</a></div>
+<h1 id="cart-deal-finder-for-aliexpress-user-guide">Cart Deal Finder for AliExpress: User Guide</h1>
+<p><em>Version 1.2 · <a href="COMMENCER-ICI.html">Version française</a></em></p>
+<p>Cart Deal Finder helps you pay less on AliExpress. It always compares what you <strong>actually pay</strong>: the item price × quantity <strong>plus shipping to your address</strong>. A listing with a lower price but higher shipping is never shown as a deal.</p>
+<p><strong>What it does</strong></p>
+<ul>
+<li><strong>In your cart:</strong> finds the same items sold cheaper, shipping included.</li>
+<li><strong>On item pages:</strong> shows your delivered cost, the coupons and bulk prices AliExpress offers, price history, review insights and a store check, and lets you watch an item for price drops.</li>
+<li><strong>On search results:</strong> shows each listing's real price (many listings advertise the price of a cheap accessory).</li>
+<li><strong>On all your computers:</strong> your watchlist follows your Chrome profile.</li>
+</ul>
+<p>An optional add-on, <strong>Order Tracker</strong>, follows your orders and reminds you before refund and buyer-protection deadlines. See <a href="#13-optional-add-on-order-tracker">section 13</a>.</p>
+<p><strong>What you need</strong></p>
+<ul>
+<li>A computer with <strong>Google Chrome</strong>, <strong>Microsoft Edge</strong>, <strong>Brave</strong> or another Chromium-based browser. Phones and Firefox/Safari aren't supported.</li>
+<li>An <strong>AliExpress account</strong>, signed in. The extension works on <code>aliexpress.com</code> and its regional versions (for example <code>fr.aliexpress.com</code>). It doesn't work on <code>aliexpress.us</code> or <code>aliexpress.ru</code>.</li>
+</ul>
+<blockquote>
+<p><strong>Not affiliated with AliExpress.</strong> The extension never buys anything, never changes your cart and never applies coupons. It only reads prices and shipping, from your own browser.</p>
+</blockquote>
+<hr />
+<h2 id="contents">Contents</h2>
+<ol>
+<li><a href="#1-install-the-extension">Install the extension</a></li>
+<li><a href="#2-first-time-setup">First-time setup</a></li>
+<li><a href="#3-your-cart-find-better-deals">Your cart: Find better deals</a></li>
+<li><a href="#4-item-pages-deal-check">Item pages: Deal check</a></li>
+<li><a href="#5-search-results-true-prices">Search results: True prices</a></li>
+<li><a href="#6-watchlist-and-price-drop-alerts">Watchlist and price-drop alerts</a></li>
+<li><a href="#7-the-dashboard">The dashboard</a></li>
+<li><a href="#8-settings">Settings</a></li>
+<li><a href="#9-updating-to-a-new-version">Updating to a new version</a></li>
+<li><a href="#10-uninstalling">Uninstalling</a></li>
+<li><a href="#11-troubleshooting-and-faq">Troubleshooting and FAQ</a></li>
+<li><a href="#12-privacy">Privacy</a></li>
+<li><a href="#13-optional-add-on-order-tracker">Optional add-on: Order Tracker</a></li>
+</ol>
+<hr />
+<h2 id="1-install-the-extension">1. Install the extension</h2>
+<p>It takes about 5 minutes.</p>
+<ol>
+<li><strong>Unzip</strong> the file you received. You get a folder called <code>Cart-Deal-Finder-for-AliExpress</code>.</li>
+<li><strong>Move that folder somewhere permanent</strong>, for example <code>Documents\Cart Deal Finder</code>. Chrome runs the extension from this folder, so don't leave it in Downloads or in a temporary folder, and don't delete it later.</li>
+<li>In Chrome, type <strong><code>chrome://extensions</code></strong> in the address bar and press Enter. (Edge: <code>edge://extensions</code>. Brave: <code>brave://extensions</code>.)</li>
+<li>Turn on <strong>Developer mode</strong> ①. It's at the top right in Chrome and Brave, and in the left-hand menu in Edge.</li>
+<li>Click <strong>Load unpacked</strong> ② and select the <code>Cart-Deal-Finder-for-AliExpress</code> folder: the one that directly contains <code>manifest.json</code>, not a folder above it.</li>
+<li><strong>Cart Deal Finder for AliExpress</strong> appears in the list ③. Make sure its switch is on. A <strong>Help</strong> page opens with a short set-up checklist.</li>
+<li><strong>Pin it</strong> so it's easy to reach: click the puzzle-piece icon in Chrome's toolbar, then the pin next to <em>Cart Deal Finder</em>.</li>
+</ol>
+<p><img alt="Chrome's extensions page: ① Developer mode, ② Load unpacked, ③ the extension, ④ reload button" src="docs/images/install-extensions-page.png" /></p>
+<blockquote>
+<p><strong>Why "Developer mode"?</strong> Extensions that don't come from a web store are installed this way. <strong>Keep Developer mode on.</strong> Recent versions of Chrome turn these extensions off when Developer mode is switched off. Chrome may also remind you now and then that developer-mode extensions are enabled; that's normal for extensions installed this way.</p>
+</blockquote>
+<p>The reload button ④ is what you use when <a href="#9-updating-to-a-new-version">updating</a>.</p>
+<hr />
+<h2 id="2-first-time-setup">2. First-time setup</h2>
+<ol>
+<li><strong>Sign in to AliExpress</strong> in the same browser.</li>
+<li><strong>Check your ship-to country and currency</strong> at the top of any AliExpress page. All prices and shipping costs are calculated for that country and currency. To use different ones, set them in <em>Settings → Location &amp; currency</em>.</li>
+<li><strong>Allow notifications</strong> if you want price-drop alerts:
+   - <strong>Windows:</strong> <em>Settings → System → Notifications</em> → make sure <strong>Google Chrome</strong> (or your browser) is on.
+   - <strong>macOS:</strong> <em>System Settings → Notifications → Google Chrome</em> → <strong>Allow notifications</strong>.</li>
+<li><strong>Optional:</strong> choose your language (English/Français) and theme (light/dark) in <em>Settings → General</em>.</li>
+</ol>
+<hr />
+<h2 id="3-your-cart-find-better-deals">3. Your cart: Find better deals</h2>
+<p>Open your <strong>AliExpress cart</strong>. A <strong>Find better deals</strong> button appears at the bottom right of the page.</p>
+<p><img alt="The &quot;Find better deals&quot; button on the cart page" src="docs/images/cart-button.png" /></p>
+<p>Click it to start the scan. For each item in your cart (every page of it), the extension:</p>
+<ol>
+<li>reads what you pay now: price × quantity + shipping, delivery time;</li>
+<li>searches for the same product with AliExpress's own photo search ("Find similar") and a keyword search;</li>
+<li>compares the product photos to tell <strong>identical</strong> items from merely <strong>similar</strong> ones;</li>
+<li>prices <strong>your exact variant</strong> (colour, size, model…) on the best matches, with shipping to you, in every warehouse the listing ships from;</li>
+<li>shows only listings that <strong>ship to you</strong> and cost <strong>less in total</strong>.</li>
+</ol>
+<p>It takes about <strong>10–20 seconds per item</strong>. You can keep browsing in other tabs, and you can press <strong>Stop</strong> and later <strong>Continue</strong>.</p>
+<p><img alt="Results in the cart panel" src="docs/images/cart-panel.png" /></p>
+<p><strong>Reading the results</strong></p>
+<ul>
+<li>The green box at the top shows your <strong>potential savings</strong> across the cart.</li>
+<li>Each cart item shows <strong>what you pay now</strong> (price × quantity + shipping · where it ships from · delivery time).</li>
+<li>Each deal shows its <strong>total</strong>, how much you <strong>save</strong>, the price and shipping breakdown, the <strong>variant</strong> it found, the store's rating, orders, and <strong>tags</strong>:</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Tag</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Same photo</strong></td>
+<td>The listing uses the same product photos: very likely the same factory item.</td>
+</tr>
+<tr>
+<td><strong>Very similar</strong></td>
+<td>Photos or title are very close. Check the listing.</td>
+</tr>
+<tr>
+<td><strong>Similar product — verify</strong></td>
+<td>A similar product, not necessarily the same one. Shown only if it offers your exact variant (or if you chose <em>Loose</em> matching).</td>
+</tr>
+<tr>
+<td><strong>Ships to CA ✓</strong></td>
+<td>Confirmed deliverable to your country, with a known shipping cost.</td>
+</tr>
+<tr>
+<td><strong>Domestic warehouse</strong></td>
+<td>Ships from inside your country (usually faster).</td>
+</tr>
+<tr>
+<td><strong>Choice</strong></td>
+<td>An AliExpress Choice item.</td>
+</tr>
+<tr>
+<td><strong>Variant: close match — check</strong> / <strong>Variant unclear — check</strong></td>
+<td>Your exact colour/size/model couldn't be matched with certainty. Check before buying.</td>
+</tr>
+<tr>
+<td><strong>Shipping est. for 1 unit</strong></td>
+<td>You ordered more than one. The shipping shown is AliExpress's quote for one unit.</td>
+</tr>
+<tr>
+<td><strong>New-shopper price</strong></td>
+<td>A welcome price that usually only applies to a first order.</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Open listing ↗</strong> opens the cheaper listing with your variant already selected. If you buy it, remember to remove the original from your cart.</li>
+<li>Below each item, a grey line explains what was checked (listings found, matches, how many were priced in detail and why some were rejected).</li>
+</ul>
+<p><strong>Offers in your cart.</strong> The cart panel also shows what AliExpress offers on your items:</p>
+<ul>
+<li><strong>AliExpress offers in your cart</strong> lists AliExpress' own messages for groups of items, such as <em>Bundle deals: Add 1 more for C$2.00 off</em> or <em>Add C$3.10 more to get free shipping</em>.</li>
+<li>On each item: <strong>Coupon: C$2.00 off on C$15.00</strong> (a coupon on your listing) and <strong>Buy 3+: C$6.10 each</strong> (a bulk price above the quantity you have).</li>
+<li><strong>In "Bundle deals": replacing it may change that offer</strong> appears on an item that has a cheaper copy but belongs to a group with a discount or free-shipping total. Switching to the cheaper copy can change that offer, so compare at checkout.</li>
+<li>A <strong>Coupon</strong> tag on a cheaper copy means that listing has a coupon too.</li>
+</ul>
+<p><strong>Other buttons:</strong> <strong>Copy report</strong> copies a text summary with links. <strong>Download CSV</strong> gives a spreadsheet. <strong>Quick settings</strong> lets you change the most-used options without leaving the cart.</p>
+<hr />
+<h2 id="4-item-pages-deal-check">4. Item pages: Deal check</h2>
+<p>On any AliExpress item page, click <strong>Deal check</strong> (bottom right).</p>
+<p><img alt="Deal check: delivered cost, coupons and bulk prices, price history" src="docs/images/deal-check.png" /></p>
+<ul>
+<li><strong>Your cost, delivered:</strong> price + shipping to you = total, where it ships from and delivery time. If the listing has variants, pick yours from the list. If the item can't ship to you, the panel says so.</li>
+<li><strong>Coupons &amp; bulk prices:</strong> the offers AliExpress shows for this listing, worked out against your total:</li>
+<li>each coupon, with what's left to reach its minimum (<em>Add C$5.51 more to the same order to use it</em>) or your approximate total after it;</li>
+<li>bulk prices (<em>≥ 2 pieces: C$23.49 each</em>) and how much each unit saves;</li>
+<li>when the sale price ends, and the delivery guarantee (for example a coupon if the parcel is late).</li>
+</ul>
+<p>AliExpress applies coupons and bulk prices at checkout. The extension never enters codes or changes your cart.
+- <strong>Price history:</strong> a chart of the prices the extension has seen for this item, with the lowest and highest price and their dates. It also flags:
+  - <strong>Was cheaper:</strong> the item was cheaper on a given date;
+  - <strong>Suspicious "sale":</strong> the crossed-out "original" price was never the actual price seen.</p>
+<p>History starts empty and fills in as you visit items, scan your cart and check searches. See <a href="#6-watchlist-and-price-drop-alerts">Watchlist</a>.
+- <strong>Watch this item</strong> / <strong>Alert below:</strong> add the item to your watchlist, optionally with an alert price.
+- <strong>Reviews:</strong> a summary of what buyers say, from the same reviews the item page shows:
+  - average rating, number of reviews and a star breakdown;
+  - what buyers mention most (<em>heats up fast</em>, <em>good value</em>…);
+  - reviews from buyers in <strong>your country</strong>, and buyer photos (click one to open it full size);
+  - recent low ratings, so problems are easy to spot;
+  - <strong>warning signs</strong> among the latest reviews, such as many near-identical texts, many reviews posted on the same day, mostly empty reviews, or too few reviews to judge. These are simple checks, not proof of fake reviews.</p>
+<p>AliExpress translates the reviews into your language.</p>
+<p><img alt="Reviews in Deal check" src="docs/images/deal-check-reviews.png" /></p>
+<ul>
+<li><strong>Store check:</strong> a simple, transparent checklist (green = good, amber = OK, red = weak):</li>
+<li>years open (3+ good, 1–2 OK)</li>
+<li>positive feedback (95%+ good, 90–95% OK)</li>
+<li>store rating (4.7+ good, 4.4–4.7 OK)</li>
+<li>this item's rating and number of reviews</li>
+</ul>
+<p>The overall result is <em>Looks solid</em>, <em>Mixed</em> or <em>Be careful</em>. It's based only on what AliExpress shows and isn't a guarantee.
+- <strong>Cheaper copies:</strong> the same search as in the cart, for this item.
+- <strong>Search this photo elsewhere:</strong> opens Google Lens, Bing, Yandex or TinEye with the product photo, to compare outside AliExpress.</p>
+<p><img alt="Cheaper copies and photo search" src="docs/images/deal-check-copies.png" /></p>
+<hr />
+<h2 id="5-search-results-true-prices">5. Search results: True prices</h2>
+<p>Search results show each listing's <strong>cheapest variant</strong>, which is often a spare part or accessory (called "bait pricing"). On a search page, click <strong>True prices</strong> (bottom right).</p>
+<p><img alt="True prices on a search page" src="docs/images/true-prices.png" /></p>
+<ul>
+<li>The extension checks the first results (20 by default) and puts a <strong>badge</strong> on each card: <strong>True ≈ C$…</strong> is the typical variant price plus shipping. A red <strong>Bait price</strong> badge means the advertised price only applies to a much cheaper variant.</li>
+<li>The panel <strong>re-ranks</strong> the results by true total. It shows each listing's variant price range and shipping, and the name of the cheapest variant when it's bait (for example <em>"Spare tip only"</em>).</li>
+<li><strong>Sort</strong> by typical total or by cheapest variant + shipping, and tick <strong>Hide bait prices</strong> to remove them from the list.</li>
+<li><em>"Typical"</em> uses the median variant price. Shipping is for the listing's default variant. Open a listing to price your exact choice.</li>
+</ul>
+<p>Each listing checked is one request to AliExpress. To check more or fewer, change <em>Settings → Product &amp; search pages → Search results to check</em>.</p>
+<hr />
+<h2 id="6-watchlist-and-price-drop-alerts">6. Watchlist and price-drop alerts</h2>
+<ol>
+<li>On an item page, open <strong>Deal check</strong> and click <strong>Watch this item</strong>.</li>
+<li>Optionally type an <strong>alert price</strong> (total, with shipping) and click <strong>Save</strong>.</li>
+</ol>
+<p><strong>How checks work:</strong> watched items are re-checked about every <strong>6 hours</strong> while an <strong>AliExpress tab is open</strong>. The checks run inside that tab so they use <em>your</em> signed-in prices. If no AliExpress tab is open, the check runs the next time you visit AliExpress.</p>
+<p>You get a <strong>desktop notification</strong> and a green <strong>number on the toolbar icon</strong> when:</p>
+<ul>
+<li>the total drops by <strong>5 % or more</strong> since the last check (adjustable), or</li>
+<li>the total goes <strong>below your alert price</strong>.</li>
+</ul>
+<p>Click the notification to open the item. Change the interval and threshold in <em>Settings → Price history &amp; alerts</em>.</p>
+<p><strong>On several computers.</strong> Your watchlist syncs with your Chrome profile: items you watch on one computer appear on your other computers signed in to the same Chrome profile (with Chrome sync on), with the same alert prices. Each computer checks prices on its own, and price history stays on each computer. Turn this off in <em>Settings → Price history &amp; alerts</em>.</p>
+<p><img alt="The Watchlist tab" src="docs/images/dashboard-watchlist.png" /></p>
+<hr />
+<h2 id="7-the-dashboard">7. The dashboard</h2>
+<p>Click the extension's icon in the toolbar to open the dashboard.</p>
+<ul>
+<li><strong>Watchlist:</strong> each watched item's current total, its change since you added it (▼ green / ▲ red), lowest total, last check, and your alert price (editable). <strong>Check now</strong> runs a check immediately, as long as an AliExpress tab is open. <strong>Remove</strong> stops watching.</li>
+<li><strong>Price history:</strong> every item the extension has seen, with a mini chart, current price and range. Use <strong>Filter</strong> to search by title. <strong>Delete</strong> removes one item, <strong>Clear all history</strong> removes everything.</li>
+<li><strong>Settings:</strong> all options (see below).</li>
+<li><strong>Help:</strong> the set-up checklist and troubleshooting.</li>
+<li><strong>About:</strong> privacy information, and <strong>Export data / Import data</strong> to back up or move your watchlist and history.</li>
+</ul>
+<p><img alt="The Price history tab" src="docs/images/dashboard-history.png" /></p>
+<hr />
+<h2 id="8-settings">8. Settings</h2>
+<p>Open the dashboard → <strong>Settings</strong>. Changes are saved instantly and apply to open AliExpress tabs straight away. Tick <strong>Show advanced settings</strong> to see the advanced ones. The cart panel also has <strong>Quick settings</strong> for the most-used options.</p>
+<p><img alt="Settings" src="docs/images/dashboard-settings.png" /></p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>General</strong></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Language</td>
+<td>Auto (follows your browser), English or Français</td>
+<td>Auto</td>
+</tr>
+<tr>
+<td>Theme</td>
+<td>Auto (follows your computer), Light or Dark</td>
+<td>Auto</td>
+</tr>
+<tr>
+<td>Button position</td>
+<td>Bottom right or bottom left of the page</td>
+<td>Bottom right</td>
+</tr>
+<tr>
+<td>Scan automatically when I open my cart</td>
+<td>Starts the cart scan without clicking</td>
+<td>Off</td>
+</tr>
+<tr>
+<td>Only scan ticked cart items</td>
+<td>Skips items not ticked in your cart</td>
+<td>Off</td>
+</tr>
+<tr>
+<td><strong>Location &amp; currency</strong></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Ship-to country</td>
+<td>Override, as a 2-letter code (CA, US, FR…). Blank = your AliExpress setting</td>
+<td>Blank</td>
+</tr>
+<tr>
+<td>Currency</td>
+<td>Override (CAD, USD, EUR…). Blank = your AliExpress setting</td>
+<td>Blank</td>
+</tr>
+<tr>
+<td>Extra searches limited to ships-from countries</td>
+<td>Extra searches for listings in specific warehouses, e.g. "CA, US". Deals must still ship to you and be cheaper in total</td>
+<td>Blank</td>
+</tr>
+<tr>
+<td><strong>Finding listings</strong></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Use AliExpress photo search</td>
+<td>The best way to find identical items</td>
+<td>On</td>
+</tr>
+<tr>
+<td>Photo search results per item</td>
+<td>How many similar listings to look at</td>
+<td>40</td>
+</tr>
+<tr>
+<td>Also run a keyword search</td>
+<td>Finds more listings (one extra request per item)</td>
+<td>On</td>
+</tr>
+<tr>
+<td>Title words used for the keyword search</td>
+<td></td>
+<td>8</td>
+</tr>
+<tr>
+<td>Listings to price in detail per item</td>
+<td>More = slower but more thorough</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Warehouses to check per listing</td>
+<td>Some listings ship the same item from several countries</td>
+<td>3</td>
+</tr>
+<tr>
+<td><strong>Matching</strong></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Matching strictness</td>
+<td><strong>Strict</strong>: same photo only. <strong>Balanced</strong>: identical-looking, plus similar listings with your exact variant. <strong>Loose</strong>: anything similar</td>
+<td>Balanced</td>
+</tr>
+<tr>
+<td>Require an exact variant match</td>
+<td>Hides deals whose variant couldn't be confirmed</td>
+<td>Off</td>
+</tr>
+<tr>
+<td><em>Same-photo / very-similar thresholds, title similarity</em></td>
+<td><em>Advanced:</em> how close photos and titles must be</td>
+<td>10 / 18 / 0.5</td>
+</tr>
+<tr>
+<td><strong>Deal filters</strong></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Minimum saving after shipping</td>
+<td>In your currency</td>
+<td>0.50</td>
+</tr>
+<tr>
+<td>Minimum saving (%)</td>
+<td></td>
+<td>0</td>
+</tr>
+<tr>
+<td>Minimum store rating / positive feedback / orders</td>
+<td>0 = any</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Maximum delivery time (days)</td>
+<td>0 = any</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Ignore new-shopper prices</td>
+<td>Hides welcome prices that usually apply only to first orders</td>
+<td>Off</td>
+</tr>
+<tr>
+<td>Deals shown per item</td>
+<td></td>
+<td>3</td>
+</tr>
+<tr>
+<td>Sort deals by</td>
+<td>Biggest saving, lowest total or fastest delivery</td>
+<td>Biggest saving</td>
+</tr>
+<tr>
+<td><strong>Product &amp; search pages</strong></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Show "Deal check" on item pages</td>
+<td></td>
+<td>On</td>
+</tr>
+<tr>
+<td>Show "True prices" on search pages</td>
+<td></td>
+<td>On</td>
+</tr>
+<tr>
+<td>Show review insights in Deal check</td>
+<td>1–3 extra requests when you open Deal check</td>
+<td>On</td>
+</tr>
+<tr>
+<td>Show coupons and bulk prices</td>
+<td>In Deal check and the cart panel</td>
+<td>On</td>
+</tr>
+<tr>
+<td>Search results to check</td>
+<td>One request each</td>
+<td>20</td>
+</tr>
+<tr>
+<td>Check search results automatically</td>
+<td></td>
+<td>Off</td>
+</tr>
+<tr>
+<td><em>Bait-price threshold</em></td>
+<td><em>Advanced:</em> flag when the cheapest variant costs less than this fraction of the typical one</td>
+<td>0.5</td>
+</tr>
+<tr>
+<td><strong>Price history &amp; alerts</strong></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Record price history</td>
+<td>Saves prices you come across, on this computer only</td>
+<td>On</td>
+</tr>
+<tr>
+<td>Check watched items every (hours)</td>
+<td>Runs while an AliExpress tab is open</td>
+<td>6</td>
+</tr>
+<tr>
+<td>Notify when the total drops by at least (%)</td>
+<td>0 = any drop</td>
+<td>5</td>
+</tr>
+<tr>
+<td>Desktop notifications</td>
+<td></td>
+<td>On</td>
+</tr>
+<tr>
+<td>Sync the watchlist with your Chrome profile</td>
+<td>Watched items and alert prices follow you to your other computers</td>
+<td>On</td>
+</tr>
+<tr>
+<td><em>Max prices kept per item</em></td>
+<td><em>Advanced</em></td>
+<td>150</td>
+</tr>
+<tr>
+<td><strong>Speed</strong></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Pause between requests (ms)</td>
+<td>Raise it if AliExpress keeps asking you to verify you're human</td>
+<td>900</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="9-updating-to-a-new-version">9. Updating to a new version</h2>
+<p>Chrome identifies an extension installed with <em>Load unpacked</em> by <strong>the folder it was loaded from</strong>. To keep your settings, watchlist and price history, <strong>update in the same folder</strong>:</p>
+<ol>
+<li><em>(Recommended)</em> Dashboard → <strong>About</strong> → <strong>Export data</strong>, as a backup.</li>
+<li>Unzip the new version somewhere temporary.</li>
+<li>Open your existing <code>Cart-Deal-Finder-for-AliExpress</code> folder, <strong>delete its contents</strong>, and copy in the <strong>contents</strong> of the new version.</li>
+<li>Go to <code>chrome://extensions</code> and click the <strong>reload button</strong> ④ on the Cart Deal Finder card.</li>
+</ol>
+<blockquote>
+<p>If you load the new version from a <strong>different folder</strong>, Chrome treats it as a separate extension: settings and price history start empty, and the watchlist comes back only if watchlist sync is on. Remove the old one, then use <strong>About → Import data</strong> with your backup.</p>
+</blockquote>
+<hr />
+<h2 id="10-uninstalling">10. Uninstalling</h2>
+<ol>
+<li><em>(Optional)</em> Dashboard → <strong>About</strong> → <strong>Export data</strong> to keep your watchlist and history.</li>
+<li><code>chrome://extensions</code> → <strong>Remove</strong> on the Cart Deal Finder card.</li>
+<li>Delete the extension folder.</li>
+</ol>
+<p>Removing the extension deletes everything it stored in the browser.</p>
+<hr />
+<h2 id="11-troubleshooting-and-faq">11. Troubleshooting and FAQ</h2>
+<p><strong>The button doesn't appear on the page.</strong>
+Reload the page. Check that the extension is on in <code>chrome://extensions</code> and that you're on a <code>*.aliexpress.com</code> page: cart, item page or search results. Check that <em>Show "Deal check"</em> / <em>Show "True prices"</em> are on in Settings.</p>
+<p><strong>The extension turned itself off, or disappeared after restarting the browser.</strong>
+Developer mode was probably turned off. Turn <strong>Developer mode</strong> back on in <code>chrome://extensions</code>, then turn the extension's switch on. If it shows an error about a missing folder, the folder was moved or deleted. Reinstall it from a permanent folder (see <a href="#1-install-the-extension">Install</a>).</p>
+<p><strong>"Error: … Make sure you are signed in to AliExpress."</strong>
+Sign in to AliExpress, reload the page and try again.</p>
+<p><strong>AliExpress asks "are you human" / shows a slider.</strong>
+The panel pauses and shows <strong>Open verification page</strong>. Complete the check yourself, then press <strong>Continue</strong>. If it keeps happening, raise <em>Settings → Speed → Pause between requests</em> (try 1500–2000 ms).</p>
+<p><strong>The scan is slow.</strong>
+Each item needs several requests to AliExpress, spaced out so AliExpress doesn't block you. To speed it up, lower <em>Listings to price in detail per item</em> or turn off <em>Also run a keyword search</em>.</p>
+<p><strong>The price at checkout is different from the extension's total.</strong>
+Coupons, coins, store promotions and the Choice free-shipping threshold are applied at checkout, so the final amount can be lower (or higher). Also check:</p>
+<ul>
+<li>whether the deal had a <strong>New-shopper price</strong> tag (you can hide these in Settings);</li>
+<li>that your <strong>ship-to country and currency</strong> are right.</li>
+</ul>
+<p><strong>A "Same photo" deal isn't actually the same product.</strong>
+Some sellers reuse photos. Always check the listing before buying. Set <em>Matching strictness</em> and <em>Require an exact variant match</em> to suit how careful you want to be.</p>
+<p><strong>I don't get price-drop alerts.</strong></p>
+<ul>
+<li>An <strong>AliExpress tab must be open</strong> for checks to run.</li>
+<li>Check that <em>Desktop notifications</em> is on in Settings, and that your computer allows notifications from your browser (see <a href="#2-first-time-setup">First-time setup</a>).</li>
+<li>Test it: open an AliExpress page, then press <strong>Check now</strong> on the Watchlist tab.</li>
+</ul>
+<p><strong>The price history is empty.</strong>
+History only contains prices the extension has seen on this computer. It fills in as you visit items, scan your cart, check searches and watch items.</p>
+<p><strong>A feature suddenly stopped working.</strong>
+The extension reads AliExpress's own pages. If AliExpress changes them, a feature can stop working until the extension is updated. It shows an error rather than wrong prices.</p>
+<p><strong>Does it work on my phone, in Firefox or Safari, or on aliexpress.us?</strong>
+No. It works in Chromium-based browsers on a computer (Chrome, Edge, Brave…), on <code>aliexpress.com</code> and its regional versions.</p>
+<p><strong>Can it buy things, apply coupons or change my cart?</strong>
+No. It reads prices, shipping, coupons and reviews, and shows you what AliExpress offers. AliExpress applies coupons at checkout. Adding a cheaper listing to your cart, or removing the old one, is always up to you.</p>
+<p><strong>Why doesn't it find promo codes like other extensions?</strong>
+Promo-code lists come from third-party databases. Extensions that offer them usually pay for that with affiliate links or by collecting browsing data. Cart Deal Finder only shows the coupons AliExpress itself offers you, so it needs no servers and collects nothing.</p>
+<p><strong>How do I switch to French?</strong>
+Dashboard → <strong>Settings</strong> → <strong>Language</strong> → <em>Français</em>. In <em>Auto</em> mode, it follows your browser's language.</p>
+<p><img alt="The cart panel in French with the dark theme" src="docs/images/cart-fr-dark.png" /></p>
+<hr />
+<h2 id="12-privacy">12. Privacy</h2>
+<ul>
+<li>No servers, no analytics, no data collection.</li>
+<li>The extension only talks to AliExpress, from your own AliExpress tabs, with your own session.</li>
+<li>Your price history is stored <strong>only on your computer</strong>. Your settings and watchlist (item, title, picture, alert price) sync with your Chrome profile if Chrome sync is on; turn watchlist sync off in Settings if you prefer.</li>
+</ul>
+<p>Full details: <a href="PRIVACY.md">PRIVACY.md</a>.</p>
+<hr />
+<h2 id="13-optional-add-on-order-tracker">13. Optional add-on: Order Tracker</h2>
+<p><strong>Order Tracker</strong> is a separate, optional extension that works alongside Cart Deal Finder, or on its own. It follows your orders once you've paid:</p>
+<ul>
+<li>each order being processed or shipped, with its delivery estimate, tracking number and latest tracking event;</li>
+<li>the deadlines AliExpress gives for the order: refund if not delivered, late-delivery coupon, the date your receipt is confirmed automatically (open a dispute before then if something is wrong), and free returns;</li>
+<li>a notification and a number on its toolbar icon when a deadline is close, a parcel is late, or tracking hasn't moved for 10 days.</li>
+</ul>
+<p><img alt="The Order Tracker page" src="docs/images/order-tracker.png" /></p>
+<p>It's installed the same way as Cart Deal Finder: load its <code>Order-Tracker-for-AliExpress</code> folder with <strong>Load unpacked</strong>. Its README explains the rest. It never changes anything on AliExpress; to confirm receipt or open a dispute, use <strong>Order details</strong>.</p>
+</main>
+</body>
+</html>

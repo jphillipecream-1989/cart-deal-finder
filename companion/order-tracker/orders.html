@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Order Tracker</title>
+  <link rel="icon" href="icons/icon48.png">
+  <style>
+    :root { color-scheme: light dark;
+      --bg: #ffffff; --fg: #111827; --muted: #6b7280; --faint: #9ca3af; --line: #e5e7eb; --soft: #f9fafb; --accent: #e62e04;
+      --good: #047857; --good-bg: #ecfdf5; --warn: #92400e; --warn-bg: #fffbeb; --bad: #b91c1c; --bad-bg: #fef2f2; }
+    :root.dark { --bg: #111318; --fg: #e5e7eb; --muted: #9ca3af; --faint: #6b7280; --line: #2a2f3a; --soft: #171a21; --accent: #ff5a36;
+      --good: #34d399; --good-bg: #0b2a20; --warn: #fcd34d; --warn-bg: #2a2108; --bad: #f87171; --bad-bg: #2a1111; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--fg); font: 14px/1.45 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    main { max-width: 900px; margin: 0 auto; padding: 22px 20px 60px; }
+    header { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    header img { width: 36px; height: 36px; }
+    header h1 { font-size: 20px; margin: 0; flex: 1; }
+    nav { display: flex; gap: 4px; border-bottom: 1px solid var(--line); margin: 16px 0 14px; flex-wrap: wrap; }
+    nav button { border: 0; background: none; color: var(--muted); padding: 9px 14px; font-size: 14px; cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+    nav button.on { color: var(--fg); border-bottom-color: var(--accent); font-weight: 600; }
+    button.btn, a.btn { border: 1px solid var(--line); background: var(--bg); color: var(--fg); border-radius: 8px; padding: 7px 12px; font-size: 13px; cursor: pointer; text-decoration: none; display: inline-block; }
+    .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+    button.mini { border: 1px solid var(--line); background: var(--bg); color: var(--fg); border-radius: 6px; padding: 1px 8px; font-size: 12px; cursor: pointer; }
+    .toolbar { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 8px; }
+    .muted { color: var(--muted); } .faint { color: var(--faint); font-size: 12.5px; }
+    .box { border-radius: 10px; padding: 10px 12px; margin: 10px 0; border: 1px solid var(--line); }
+    .box.warn { background: var(--warn-bg); color: var(--warn); border-color: transparent; }
+    .empty { color: var(--muted); padding: 24px; text-align: center; border: 1px dashed var(--line); border-radius: 12px; }
+    h2.group { font-size: 15px; margin: 20px 0 8px; }
+    .order { display: grid; grid-template-columns: 64px 1fr; gap: 14px; padding: 12px; border: 1px solid var(--line); border-radius: 12px; margin-bottom: 10px; background: var(--soft); }
+    .order img { width: 64px; height: 64px; border-radius: 8px; object-fit: cover; background: var(--line); }
+    .order .title { font-weight: 600; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .order .line { margin-top: 3px; }
+    .chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+    .chip { font-size: 12px; padding: 2px 8px; border-radius: 999px; background: var(--line); color: var(--fg); }
+    .chip.good { background: var(--good-bg); color: var(--good); } .chip.warn { background: var(--warn-bg); color: var(--warn); } .chip.bad { background: var(--bad-bg); color: var(--bad); }
+    ul.dl { list-style: none; padding: 0; margin: 8px 0 0; }
+    ul.dl li { padding: 3px 0; display: flex; gap: 8px; align-items: baseline; }
+    .dot { width: 9px; height: 9px; border-radius: 50%; flex: none; display: inline-block; background: var(--faint); }
+    .dot.soon { background: #f59e0b; } .dot.ok { background: #22c55e; } .dot.past { background: var(--line); }
+    .links { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 8px; }
+    a.link { color: var(--accent); text-decoration: none; font-weight: 600; } a.link:hover { text-decoration: underline; }
+    code { font-size: 12.5px; background: var(--line); padding: 1px 5px; border-radius: 4px; }
+    .set { max-width: 640px; }
+    .set-row { display: grid; grid-template-columns: 1fr 180px; gap: 16px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); }
+    .set-row:first-child { border-top: 0; }
+    .set-row input, .set-row select { width: 100%; padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px; font-size: 13px; background: var(--bg); color: var(--fg); }
+    .set-row input[type=checkbox] { width: 18px; height: 18px; justify-self: end; }
+    .help { max-width: 720px; } .help h2 { font-size: 18px; margin: 4px 0 10px; } .help p { margin: 10px 0; }
+    #saved { color: var(--good); font-weight: 600; opacity: 0; transition: opacity .3s; } #saved.show { opacity: 1; }
+    @media (max-width: 640px) { .order { grid-template-columns: 48px 1fr; } .order img { width: 48px; height: 48px; } .set-row { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <img src="icons/icon128.png" alt="">
+      <h1 id="appTitle">Order Tracker</h1>
+      <a class="btn primary" id="openOrders" href="https://www.aliexpress.com/p/order/index.html" target="_blank" rel="noopener">Open my AliExpress orders</a>
+    </header>
+    <nav id="tabs"></nav>
+    <section id="view"></section>
+  </main>
+  <script src="ordercore.js"></script>
+  <script src="aoti18n.js"></script>
+  <script src="page.js"></script>
+</body>
+</html>
